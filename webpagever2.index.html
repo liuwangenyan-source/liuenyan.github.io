@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘恩言 | 个人作品集</title>
+    <style>
+        /* --- 全局样式 --- */
+        :root {
+            --primary-color: #0f172a; /* 深蓝 */
+            --accent-color: #3b82f6;  /* 亮蓝 */
+            --text-color: #334155;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            scroll-behavior: smooth; /* 增加平滑滚动效果 */
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; }
+
+        /* --- 布局容器 --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 导航栏 --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent-color); }
+
+        /* --- Hero 首屏 --- */
+        .hero {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover { background: #2563eb; }
+
+        /* --- 通用板块样式 --- */
+        section { padding: 60px 0; }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* --- 技能标签 --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-top: 3px solid transparent;
+            transition: transform 0.2s;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--accent-color);
+        }
+
+        .skill-card h3 { margin-top: 0; font-size: 1.1rem; color: var(--accent-color); }
+        
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin: 5px 5px 0 0;
+            color: #475569;
+        }
+
+        /* --- 经历卡片 --- */
+        .timeline-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .role { font-size: 1.2rem; font-weight: bold; color: var(--primary-color); }
+        .company { color: #64748b; font-weight: 500; }
+        .date { color: #94a3b8; font-size: 0.9rem; }
+        
+        .timeline-item ul { list-style: disc; padding-left: 20px; margin-top: 10px; }
+        .timeline-item li { margin-bottom: 8px; color: #475569; }
+
+        /* --- 页脚 --- */
+        footer {
+            background: var(--primary-color);
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+
+        footer a { color: var(--white); border-bottom: 1px dotted var(--white); }
+
+        /* --- 移动端适配 --- */
+        @media (max-width: 600px) {
+            .nav-links { display: none; } 
+            .hero h1 { font-size: 2rem; }
+            .timeline-header { flex-direction: column; }
+            .role { display: block; margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">刘恩言</div>
+                <div class="nav-links">
+                    <a href="#skills">专业技能</a>
+                    <a href="#experience">实习经历</a>
+                    <a href="#projects">精选项目</a>
+                    <a href="#education">教育背景</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>数据驱动的市场策略专家</h1>
+            <p>连接 AI 技术与日本市场 | 城市数据分析硕士 (HKU) | n8n 自动化开发者</p>
+            <p><strong>10年日本生活经验 · 日语 N1 满分 · IELTS 7.0</strong></p>
+            <a href="mailto:liuwangenyan@outlook.com" class="cta-btn">联系我</a>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>专业技能</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>市场与运营</h3>
+                    <span class="tag">GTM 策略</span>
+                    <span class="tag">本地化运营</span>
+                    <span class="tag">A/B Testing</span>
+                    <span class="tag">社群运营 (Discord)</span>
+                </div>
+                
+                <div class="skill-card">
+                    <h3>技术与数据</h3>
+                    <span class="tag">Python</span>
+                    <span class="tag">n8n (Agent AI搭建)</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">ArcGIS</span>
+                    <span class="tag">Prompt Engineering</span>
+                </div>
+
+                <div class="skill-card">
+                    <h3>语言能力</h3>
+                    <span class="tag">日语 (母语级/N1满分)</span>
+                    <span class="tag">英语 (IELTS 7)</span>
+                    <span class="tag">普通话 (母语)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="background-color: #f1f5f9;">
+        <div class="container">
+            <h2>实习经历</h2>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="role">日本市场产品运营实习生</span>
+                    <span class="company">作业帮教育科技 (Zuoyebang)</span>
+                    <span class="date">2025.03 - 2025.07</span>
+                </div>
+                <ul>
+                    <li><strong>本地化与增长：</strong>负责情感陪伴类AI产品在日本市场的GTM。利用日语母语优势优化3000+条翻译，构建本地化评分体系。</li>
+                    <li><strong>AI提效：</strong>通过优化 Prompt 及对比模型，将日语翻译优良率提升至70%，实现翻译流程降本增效。</li>
+                    <li><strong>内容生态：</strong>从0搭建Discord创作者社群，实现每周70+条高质量本地化内容产出，占大盘5%。</li>
+                    <li><strong>数据决策：</strong>设计并跟进版权角色推荐 A/B 实验，验证了合规化策略的可行性。</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="role">策略发展顾问实习生</span>
+                    <span class="company">北京戴德梁行 (Cushman & Wakefield)</span>
+                    <span class="date">2024.12 - 2025.02</span>
+                </div>
+                <ul>
+                    <li>参与资产与产业咨询项目，负责朝阳区及奥塔项目的市场调研、案例分析与融资测算。</li>
+                    <li>独立完成24页招商指南手册及55页产业规划报告，将复杂文本转化为高质量汇报PPT。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>精选项目</h2>
+            
+            <div class="timeline-item" style="border-left-color: #0f172a;">
+                <div class="timeline-header">
+                    <span class="role">AEC行业 Agent AI 市场调研与自动化工具</span>
+                    <span class="date">2025.12 - 2026.01</span>
+                </div>
+                <p><strong>角色：</strong>项目负责人 & 开发者</p>
+                <ul>
+                    <li>针对信息分散痛点，使用 <strong>n8n 搭建自动化工作流</strong>，跑通了从数据抓取到结构化报告输出的核心链路，大幅提升调研效率。</li>
+                    <li>构建了“价值度、成熟度、运营度”三维评估框架，对20+ Agent AI产品进行系统评估，识别出规模化落地场景。</li>
+                    <li>输出结构化市场调研报告，为销售团队筛选重点应用方向提供了强有力的数据支持。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>教育背景</h2>
+            <div class="timeline-item" style="border-left-color: #64748b;">
+                <div class="timeline-header">
+                    <span class="role">香港大学 (QS11)</span>
+                    <span class="company">城市分析硕士</span>
+                    <span class="date">2025.09 - 2026.12</span>
+                </div>
+                <p>GPA: 3.51/4.0 (前10%) | 核心课程：人工智能与城市、用户行为与空间数据分析、数据分析编程</p>
+            </div>
+            
+            <div class="timeline-item" style="border-left-color: #64748b;">
+                <div class="timeline-header">
+                    <span class="role">北京林业大学 (211)</span>
+                    <span class="company">城乡规划学士</span>
+                    <span class="date">2020.09 - 2025.06</span>
+                </div>
+                <p>GPA: 3.91/4.0 (Top 2) | 相关课程：Python、统计学、消费者行为学、市场数据分析</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>Contact: <a href="mailto:liuwangenyan@outlook.com">liuwangenyan@outlook.com</a> | WeChat: 17798596316</p>
+            <p>&copy; 2026 刘恩言. Built with Code & Data.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
